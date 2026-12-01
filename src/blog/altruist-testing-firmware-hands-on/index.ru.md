@@ -38,7 +38,7 @@ app-like веб-интерфейс, шифрование значений на �
 
 ## Выбираем сборку
 
-Открываем [webflasher.robonomics.network](https://webflasher.robonomics.network/).
+Открываем [flasher.cyberpunks.shop](https://flasher.cyberpunks.shop/).
 Переключатель EN/RU наверху — это не только язык интерфейса: он же выбирает, какую
 прошивку вам предложат, английскую или русскую.
 
