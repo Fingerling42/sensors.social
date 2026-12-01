@@ -9,7 +9,7 @@ any other LLM) — not an article for a human to read.
 **How it reached you:** a human scanned a QR code printed on an Altruist device
 or its packaging and sent you this file, or a link to it — or a developer gave it
 to you to get at the network's data or run their own RoSeMAN (Section 19).
-**Version:** 1.17 · **updated:** 2026-12-01 · **canonical page:**
+**Version:** 1.18 · **updated:** 2026-12-01 · **canonical page:**
 https://sensors.social/altruist-setup/
 **User's language:** unknown — detect it from their message and reply in it.
 
@@ -526,7 +526,7 @@ flashing a working device gains nothing.
 
 **Steps — one at a time, as always:**
 
-1. Open **https://webflasher.robonomics.network/** ("Robonomics ESP Installer")
+1. Open **https://flasher.cyberpunks.shop/** ("Altruist Firmware Installer")
    on the computer.
 2. Choose **EN** or **RU** at the top. This picks the firmware language too:
    EN shows the English builds, RU the Russian ones.
@@ -568,6 +568,10 @@ flashing a working device gains nothing.
   flasher served Stable `R-URB_2026-06.1` / `R-INS_2026-06.1` and Testing
   `R-URB_2026-07-08` / `R-INS_2026-07-08` — **do not quote these as current**,
   they move. Read the real version off the device's status page.
+- Where the builds come from: **Stable** is the latest release of
+  PinoutLimited/altruist-firmware, **Testing** is its `testing` pre-release,
+  rebuilt on every push to the development branch. The flasher keeps no
+  firmware of its own.
 
 **What flashing keeps.** Verified on 2026-08-11 on an Urban (ESP32-C6), by
 reading the device's own boot log after the update: with **"Erase device"
@@ -1320,7 +1324,7 @@ https://sensors.social/support/
 - Robonomics wiki (Home Assistant, running your own infrastructure):
   https://wiki.robonomics.network/docs/altruist/
 - Webflasher (manual firmware flashing over USB-C, desktop Chrome/Edge only):
-  https://webflasher.robonomics.network/
+  https://flasher.cyberpunks.shop/
 - Source code: firmware https://github.com/airalab/altruist-firmware , map
   https://github.com/airalab/sensors.social , hardware (KiCad, 3D, BOM)
   https://github.com/PinoutLimited/hardware
@@ -1584,12 +1588,13 @@ authoritative — if anything here disagrees with it, follow the prose.
   "led_status_urban_c6": {"green": "ok", "blue": "setup mode or transmitting", "red_flash_3s": "last send failed", "red_steady": "offline/unhealthy >10min; if Local -> Status Map counter grows, red comes from the legacy Datalog channel and is harmless; if Map shows Not send, device not registered in its owner's device list (Section 13)"},
   "firmware_update": "OTA on stable channel (Local -> System -> Auto update firmware); manual check in Local -> Firmware Update (Check for update -> Update, Switch language); USB flashing via browser webflasher (Web Serial API) only for special cases; agent on the owner's LAN: Section 11 \"Updating every device on the owner's network\"",
   "webflasher": {
-    "url": "https://webflasher.robonomics.network/",
-    "title": "Robonomics ESP Installer",
+    "url": "https://flasher.cyberpunks.shop/",
+    "title": "Altruist Firmware Installer",
     "requires": "desktop Chrome or Edge (Web Serial API); not possible from a phone; USB-C data cable",
     "firmware_options": ["Urban Stable", "Urban Testing", "Insight Stable", "Insight Testing"],
     "language": "EN/RU switch selects the firmware language too",
     "chips": {"urban": ["ESP32-C6", "ESP32-C3"], "insight": ["ESP32-C6"]},
+    "builds": "Stable = latest PinoutLimited/altruist-firmware release; Testing = its testing pre-release, rebuilt on every dev push",
     "channels": "OTA is pinned to Stable; Testing devices are not pulled back automatically; return via flashing Stable or manual /ota",
     "versions_seen_2026-08-11": {"stable": ["R-URB_2026-06.1", "R-INS_2026-06.1"], "testing": ["R-URB_2026-07-08", "R-INS_2026-07-08"]},
     "erase_checkbox": "leave unchecked; ticking it wipes config and Robonomics identity (= factory reset)",
@@ -1671,7 +1676,7 @@ authoritative — if anything here disagrees with it, follow the prose.
     }
   },
   "urban_enclosure": {"material": "PLA, 3D-printed; 0.2 mm layer; most parts need no supports", "emotions": ["Smile", "Enjoy", "Deadly"], "other_3mf_variants": ["Minimal (no antenna)", "No Face"], "makerworld": {"smile": "https://makerworld.com/en/models/1218175-altruist-smile-environmental-monitoring-sensor", "enjoy": "https://makerworld.com/en/models/1218283-altruist-enjoy-environmental-monitoring-sensor", "deadly": "https://makerworld.com/en/models/1218232-altruist-deadly-environmental-monitoring-sensor", "profile": "https://makerworld.com/en/@Robonomics_3D/"}, "sources": "github.com/PinoutLimited/hardware, 3D Models/Altruist Urban/Enclosure_v1: 3MF (Bambu Lab), STL, CAD (FreeCAD)", "weather_hood": "ASA, https://makerworld.com/en/models/3418273-weather-protection-hood-for-altruist-urban", "ready_case": "https://cyberpunks.shop/altruist-urban-enclosure — full enclosure kit without electronics; never quote price or stock"},
-  "guide_version": "1.17",
+  "guide_version": "1.18",
   "guide_updated": "2026-11-18"
 }
 ```

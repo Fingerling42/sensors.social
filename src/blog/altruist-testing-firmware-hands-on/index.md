@@ -41,7 +41,7 @@ them is the point.
 
 ## Picking the build
 
-Open [webflasher.robonomics.network](https://webflasher.robonomics.network/).
+Open [flasher.cyberpunks.shop](https://flasher.cyberpunks.shop/).
 The EN/RU switch at the top is not only interface language — it also selects
 which firmware you are offered, English or Russian.
 
