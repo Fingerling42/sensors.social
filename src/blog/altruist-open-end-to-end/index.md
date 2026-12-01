@@ -17,29 +17,29 @@ So here is Altruist, layer by layer, with a link to each one. Everything below i
 
 ## Hardware: the boards, down to every layer
 
-The [hardware repository](https://github.com/airalab/hardware/tree/main/Altruist) holds both modules, Altruist Urban for the street and Altruist Insight for the room. For each board there is the schematic, every copper layer of the layout, the Gerber files a factory needs, the pick-and-place file, the bill of materials and a 3D model of the board. The editable EasyEDA Pro projects are there too: [Urban](https://github.com/airalab/hardware/tree/main/Altruist/Urban/Project) and [Insight](https://github.com/airalab/hardware/tree/main/Altruist/Insight/Project).
+The [hardware repository](https://github.com/PinoutLimited/hardware/tree/main/Altruist) holds both modules, Altruist Urban for the street and Altruist Insight for the room. For each board there is the schematic, every copper layer of the layout, the Gerber files a factory needs, the pick-and-place file, the bill of materials and a 3D model of the board. The editable EasyEDA Pro projects are there too: [Urban](https://github.com/PinoutLimited/hardware/tree/main/Altruist/Urban/Project) and [Insight](https://github.com/PinoutLimited/hardware/tree/main/Altruist/Insight/Project).
 
 ![The Altruist Urban folder in the hardware repository: BOM, certificates, docs, models, PCB, schematics](./images/hardware_urban.webp)
 
-*Altruist Urban in [airalab/hardware](https://github.com/airalab/hardware/tree/main/Altruist/Urban).*
+*Altruist Urban in [PinoutLimited/hardware](https://github.com/PinoutLimited/hardware/tree/main/Altruist/Urban).*
 
 ![Schematic of the Altruist Urban main board](./images/schematic_urban.webp)
 
-*The [Urban main board schematic](https://github.com/airalab/hardware/blob/main/Altruist/Urban/Schematics/SCH_Schematic_Altruist_Urban.pdf), page 1 of 3: the ESP32-C6 module and its pin map.*
+*The [Urban main board schematic](https://github.com/PinoutLimited/hardware/blob/main/Altruist/Urban/Schematics/SCH_Schematic_Altruist_Urban.pdf), page 1 of 3: the ESP32-C6 module and its pin map.*
 
 ![Layout of the Altruist Urban main board](./images/pcb_urban.webp)
 
-*The [main board layout](https://github.com/airalab/hardware/blob/main/Altruist/Urban/PCB/PCB_Altruist_Urban_Main_Board.pdf).*
+*The [main board layout](https://github.com/PinoutLimited/hardware/blob/main/Altruist/Urban/PCB/PCB_Altruist_Urban_Main_Board.pdf).*
 
 ![Factory files: Gerber archive and pick-and-place file for Altruist Urban](./images/hardware_factory_files.webp)
 
-*[Factory files](https://github.com/airalab/hardware/tree/main/Altruist/Urban/PCB/Factory_files): with these, any board house can make the board.*
+*[Factory files](https://github.com/PinoutLimited/hardware/tree/main/Altruist/Urban/PCB/Factory_files): with these, any board house can make the board.*
 
 The enclosures are there too, as editable FreeCAD and Fusion sources and as STL and 3MF files you can send straight to a printer, together with the stands and mounts.
 
 ![The Altruist Urban enclosure folder: 3MF, CAD, STL](./images/enclosure.webp)
 
-*[Urban enclosure](https://github.com/airalab/hardware/tree/main/3D%20Models/Altruist%20Urban/Enclosure_v1).*
+*[Urban enclosure](https://github.com/PinoutLimited/hardware/tree/main/3D%20Models/Altruist%20Urban/Enclosure_v1).*
 
 ## Certificates: published, not just claimed
 
@@ -47,7 +47,7 @@ Most devices say "CE" on the box. We publish the paperwork: the signed EU declar
 
 ![The Certificates folder: ESP32-C6, plastic for 3D printing, RoHS, test reports and the signed EU declaration](./images/hardware_certificates.webp)
 
-*[Altruist Urban certificates](https://github.com/airalab/hardware/tree/main/Altruist/Urban/Certificates). The same for [Insight](https://github.com/airalab/hardware/tree/main/Altruist/Insight/Certificates).*
+*[Altruist Urban certificates](https://github.com/PinoutLimited/hardware/tree/main/Altruist/Urban/Certificates). The same for [Insight](https://github.com/PinoutLimited/hardware/tree/main/Altruist/Insight/Certificates).*
 
 ## Firmware: open, and it signs every reading
 
@@ -83,11 +83,11 @@ The fingerprint of every batch goes to [Robonomics](https://github.com/airalab/r
 
 ## The indexer: rebuild the whole dataset yourself
 
-[RoSeMAN](https://github.com/airalab/RoSeMAN) reads the ledger, fetches the batches from IPFS and turns them back into readings. It is what the sensors.social map runs on. Run your own copy and you hold every published reading, without asking anyone for permission.
+[RoSeMAN](https://github.com/PinoutLimited/RoSeMAN) reads the ledger, fetches the batches from IPFS and turns them back into readings. It is what the sensors.social map runs on. Run your own copy and you hold every published reading, without asking anyone for permission.
 
 ![The RoSeMAN repository, AGPL-3.0](./images/roseman_repo.webp)
 
-*[airalab/RoSeMAN](https://github.com/airalab/RoSeMAN), AGPL-3.0.*
+*[PinoutLimited/RoSeMAN](https://github.com/PinoutLimited/RoSeMAN), AGPL-3.0.*
 
 ## The map
 

@@ -15,7 +15,7 @@ The platform supports two modes of operation:
 - **Peer-to-peer connectivity** for direct access to sensor data.
 - **Federative concept** for accumulating sensor data and displaying measurement history.
 
-Sensor data comes from [Altruist](https://github.com/airalab/altruist-firmware) and other citizen sensors via [sensors-connectivity](https://github.com/airalab/sensors-connectivity) and is served by [RoSeMAN](https://github.com/airalab/RoSeMAN). For connectivity and running your own server, see [Robonomics Academy](https://robonomics.academy/en/learn/sensors-connectivity-course/overview/).
+Sensor data comes from [Altruist](https://github.com/airalab/altruist-firmware) and other citizen sensors via [sensors-connectivity](https://github.com/airalab/sensors-connectivity) and is served by [RoSeMAN](https://github.com/PinoutLimited/RoSeMAN). For connectivity and running your own server, see [Robonomics Academy](https://robonomics.academy/en/learn/sensors-connectivity-course/overview/).
 
 ## Quick start
 
