@@ -56,6 +56,18 @@
       </div>
 
       <div class="privacy-policy__wrapper">
+        <h2 class="privacy-policy__subtitle">{{ $t("privacypolicy.appsubtitle") }}</h2>
+        <p class="privacy-policy__descr">{{ $t("privacypolicy.apptext") }}</p>
+        <ul>
+          <li>{{ $t("privacypolicy.appitem1") }}</li>
+          <li>{{ $t("privacypolicy.appitem2") }}</li>
+          <li>{{ $t("privacypolicy.appitem3") }}</li>
+          <li>{{ $t("privacypolicy.appitem4") }}</li>
+          <li>{{ $t("privacypolicy.appitem5") }}</li>
+        </ul>
+      </div>
+
+      <div class="privacy-policy__wrapper">
         <h2 class="privacy-policy__subtitle">{{ $t("privacypolicy.matomooptout") }}</h2>
         <p class="privacy-police__descr">
           {{ $t("privacypolicy.matomodescription") }}
