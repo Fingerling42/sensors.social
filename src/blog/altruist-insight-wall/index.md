@@ -4,6 +4,7 @@ date: 2026-12-07
 published: true
 locale: "en"
 cover_image: ./images/cover.webp
+cover_position: "92% 65%"
 description: "Insight Wall is the same Altruist Insight sensor board without the screen, in a body the size of a light switch. Put it next to the headboard or by the door, in a colour that matches your wall."
 abstract: "The same sensors as Altruist Insight, no screen, the size of a light switch. Made to disappear into the room."
 tags: ["altruist", "insight", "co2", "indoor-air"]
