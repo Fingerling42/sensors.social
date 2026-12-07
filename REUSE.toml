@@ -35,3 +35,11 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "Their respective owners"
 SPDX-License-Identifier = "LicenseRef-Third-Party-Logos"
+
+# Generated protobuf code of buf.build/airalab/connectivity-protocol (6f6f1eba, protoc-gen-es 2.14.0),
+# kept here since the module moved to buf.build/robonomics and the old package URL returns 404
+[[annotations]]
+path = "vendor/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Airalab"
+SPDX-License-Identifier = "Apache-2.0"
