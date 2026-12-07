@@ -4,6 +4,7 @@ date: 2026-12-07
 published: true
 locale: ru
 cover_image: ./images/cover.webp
+cover_position: "92% 65%"
 description: "Insight Wall — это плата с датчиками Altruist Insight без экрана, в корпусе размером с выключатель. Повесьте его у изголовья кровати или у двери, в цвет стены."
 abstract: "Те же датчики, что в Altruist Insight, без экрана и размером с выключатель. Сделан, чтобы раствориться в интерьере."
 tags: ["altruist", "insight", "co2", "indoor-air"]

@@ -11,7 +11,13 @@
         <router-link class="blog-post__backlink" to="/blog/">{{
           $t("← Back to Blog")
         }}</router-link>
-        <img v-if="coverUrl" :src="coverUrl" :alt="postTitle" class="blog-post__cover" />
+        <img
+          v-if="coverUrl"
+          :src="coverUrl"
+          :alt="postTitle"
+          class="blog-post__cover"
+          :style="coverPosition ? { objectPosition: coverPosition } : null"
+        />
         <div class="blog-post__hero-content">
           <h1>{{ postTitle }}</h1>
           <p class="blog-post__meta">
@@ -109,6 +115,8 @@ const postDescription = computed(
   () => frontmatter.value?.description || frontmatter.value?.abstract || ""
 );
 const postVisible = computed(() => frontmatter.value?.published ?? false);
+
+const coverPosition = computed(() => frontmatter.value?.cover_position || "");
 
 const coverUrl = computed(() => {
   const raw = frontmatter.value?.cover_image;
