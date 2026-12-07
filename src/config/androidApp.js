@@ -1,4 +1,4 @@
-// The sensors.social Android app is distributed only through GitHub releases, never as a file.
-// `latest` redirects to the newest release, so links never need updating after a release.
-export const ANDROID_APP_RELEASES_URL =
-  "https://github.com/PinoutLimited/sensors-social-android/releases/latest";
+// Where the sensors.social app is installed from: Google Play for Android (since 06.12.2026),
+// TestFlight public beta for iPhone.
+export const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=social.sensors.app";
+export const TESTFLIGHT_URL = "https://testflight.apple.com/join/eNeF2BpD";

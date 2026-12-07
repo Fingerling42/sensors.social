@@ -9,7 +9,7 @@
 
     <div class="app-promo__text">
       <p class="app-promo__eyebrow">
-        <font-awesome-icon icon="fa-brands fa-android" aria-hidden="true" />
+        <font-awesome-icon icon="fa-solid fa-qrcode" aria-hidden="true" />
         {{ t("app.eyebrow") }}
       </p>
       <h3 class="app-promo__title">{{ t("app.title") }}</h3>
@@ -18,8 +18,11 @@
       <ol class="app-promo__steps">
         <li>
           <i18n-t keypath="app.step1" tag="span">
-            <template #github>
-              <a :href="APP_RELEASES_URL" target="_blank" rel="noopener">GitHub</a>
+            <template #play>
+              <a :href="GOOGLE_PLAY_URL" target="_blank" rel="noopener">Google Play</a>
+            </template>
+            <template #testflight>
+              <a :href="TESTFLIGHT_URL" target="_blank" rel="noopener">TestFlight</a>
             </template>
           </i18n-t>
         </li>
@@ -36,10 +39,21 @@
         <li>{{ t("app.step3") }}</li>
       </ol>
 
-      <a class="button app-promo__download" :href="APP_RELEASES_URL" target="_blank" rel="noopener">
-        <font-awesome-icon icon="fa-brands fa-android" aria-hidden="true" />
-        <span>{{ t("app.download") }}</span>
-      </a>
+      <div class="app-promo__stores">
+        <a
+          class="button app-promo__download"
+          :href="GOOGLE_PLAY_URL"
+          target="_blank"
+          rel="noopener"
+        >
+          <font-awesome-icon icon="fa-brands fa-google-play" aria-hidden="true" />
+          <span>{{ t("app.download") }}</span>
+        </a>
+        <a class="button app-promo__download" :href="TESTFLIGHT_URL" target="_blank" rel="noopener">
+          <font-awesome-icon icon="fa-brands fa-apple" aria-hidden="true" />
+          <span>{{ t("app.downloadIos") }}</span>
+        </a>
+      </div>
 
       <p class="app-promo__note">
         <i18n-t keypath="app.onPhone" tag="span">
@@ -54,10 +68,10 @@
       <Copy
         v-if="sensorId"
         class="app-promo__copy"
-        :msg="sensorSs58"
-        :title="t('app.copyAddress')"
-        :notify="t('details.copied')"
-        >{{ t("app.copyAddress") }}</Copy
+        :msg="sensorName(sensorId)"
+        :title="t('app.copyName')"
+        :notify="t('app.nameCopied')"
+        >{{ t("app.copyName") }}</Copy
       >
       <p class="app-promo__note">{{ t("app.noAndroid") }}</p>
     </div>
@@ -66,15 +80,16 @@
 
 <script setup>
 /**
- * The first step of the sensors.social Android app is scanning a sensor's QR code here, so the
- * sensor panel says what the code is for and where to get the app. The APK is distributed only
- * through GitHub releases (never as a file), hence the link to the releases page.
+ * The first step of the sensors.social app is scanning a sensor's QR code here or typing its name,
+ * so the sensor panel says what the code is for and where to get the app: Google Play for Android,
+ * the TestFlight public beta for iPhone. The copy button gives the name, which the app's
+ * "Name or address" field takes directly.
  */
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { settings } from "@config";
-import { ANDROID_APP_RELEASES_URL as APP_RELEASES_URL } from "@/config/androidApp";
+import { GOOGLE_PLAY_URL, TESTFLIGHT_URL } from "@/config/androidApp";
 import { sensorName } from "@/utils/addressNames";
 import { displayAddress } from "@/utils/ss58Display";
 import Copy from "../../controls/Copy.vue";
@@ -151,8 +166,13 @@ const sensorLink = computed(() => {
   gap: 0.35em;
 }
 
+.app-promo__stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
 .app-promo__download {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.5em;

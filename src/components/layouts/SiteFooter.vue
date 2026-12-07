@@ -30,14 +30,13 @@
           <router-link to="/where-to-buy/" class="site-footer-buy">{{
             $t("Shop sensors")
           }}</router-link>
-          <a
-            :href="ANDROID_APP_RELEASES_URL"
-            class="site-footer-app"
-            target="_blank"
-            rel="noopener"
-          >
-            <font-awesome-icon icon="fa-brands fa-android" aria-hidden="true" />
+          <a :href="GOOGLE_PLAY_URL" class="site-footer-app" target="_blank" rel="noopener">
+            <font-awesome-icon icon="fa-brands fa-google-play" aria-hidden="true" />
             {{ $t("footer.androidApp") }}
+          </a>
+          <a :href="TESTFLIGHT_URL" class="site-footer-app" target="_blank" rel="noopener">
+            <font-awesome-icon icon="fa-brands fa-apple" aria-hidden="true" />
+            {{ $t("footer.iosApp") }}
           </a>
         </div>
 
@@ -106,7 +105,7 @@
 import { ref, watch, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import { settings } from "@config";
-import { ANDROID_APP_RELEASES_URL } from "@/config/androidApp";
+import { GOOGLE_PLAY_URL, TESTFLIGHT_URL } from "@/config/androidApp";
 import { version } from "../../../package.json";
 import LicenceLine from "../LicenceLine.vue";
 import { useAboutSheet, ABOUT_HASH } from "@/composables/useAboutSheet";
