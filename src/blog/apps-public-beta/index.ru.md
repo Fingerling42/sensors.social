@@ -41,4 +41,4 @@ TestFlight — приложение Apple для бета-версий. Пост
 
 ---
 
-Код приложения открыт под AGPL-3.0, как и карта: [код на GitHub](https://github.com/PinoutLimited/sensors-social-android). Подробнее о возможностях — в [статье о приложении для Android](/blog/sensors-social-android-app/).
+Код приложения открыт под AGPL-3.0, как и карта: [код на GitHub](https://github.com/PinoutLimited/sensors-social-app). Подробнее о возможностях — в [статье о приложении для Android](/blog/sensors-social-android-app/).
