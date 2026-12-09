@@ -14,7 +14,7 @@ The sensors.social map shows every sensor in the network. Most of us, though, ca
 
 No account and no sign-up. The app talks to the open sensors.social data directly, and your list of sensors stays on your phone.
 
-<p><a class="button" href="https://github.com/PinoutLimited/sensors-social-android/releases/latest">Download for Android</a></p>
+<p><a class="button" href="https://github.com/PinoutLimited/sensors-social-app/releases/latest">Download for Android</a></p>
 
 The app is an APK on GitHub, for Android 7 or newer. Open the latest release, download the `.apk` file and open it: Android asks to allow installs from your browser once.
 
@@ -64,4 +64,4 @@ The map button opens sensors.social over the app, on the sensor you are looking 
 
 ---
 
-The app is open source under AGPL-3.0, like the map: [code on GitHub](https://github.com/PinoutLimited/sensors-social-android). Light and dark themes follow your phone. Found a bug or missing something? Write to us through [Support](/support/).
+The app is open source under AGPL-3.0, like the map: [code on GitHub](https://github.com/PinoutLimited/sensors-social-app). Light and dark themes follow your phone. Found a bug or missing something? Write to us through [Support](/support/).

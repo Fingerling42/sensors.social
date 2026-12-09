@@ -14,7 +14,7 @@ author: ""
 
 Без аккаунта и регистрации. Приложение берёт открытые данные sensors.social напрямую, а список ваших датчиков хранится только на телефоне.
 
-<p><a class="button" href="https://github.com/PinoutLimited/sensors-social-android/releases/latest">Скачать для Android</a></p>
+<p><a class="button" href="https://github.com/PinoutLimited/sensors-social-app/releases/latest">Скачать для Android</a></p>
 
 Приложение — это APK на GitHub, для Android 7 и новее. Откройте последний релиз, скачайте файл `.apk` и откройте его: Android один раз попросит разрешить установку из браузера.
 
@@ -64,4 +64,4 @@ author: ""
 
 ---
 
-Приложение открытое, под лицензией AGPL-3.0, как и карта: [код на GitHub](https://github.com/PinoutLimited/sensors-social-android). Светлая и тёмная тема — по настройке телефона. Нашли ошибку или чего-то не хватает? Напишите нам через [Поддержку](/ru/support/).
+Приложение открытое, под лицензией AGPL-3.0, как и карта: [код на GitHub](https://github.com/PinoutLimited/sensors-social-app). Светлая и тёмная тема — по настройке телефона. Нашли ошибку или чего-то не хватает? Напишите нам через [Поддержку](/ru/support/).

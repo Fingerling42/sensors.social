@@ -41,4 +41,4 @@ These are early versions. Some things will look odd on your phone, some sensors 
 
 ---
 
-The app is open source under AGPL-3.0, like the map: [code on GitHub](https://github.com/PinoutLimited/sensors-social-android). More about what it does is in the [Android app post](/blog/sensors-social-android-app/).
+The app is open source under AGPL-3.0, like the map: [code on GitHub](https://github.com/PinoutLimited/sensors-social-app). More about what it does is in the [Android app post](/blog/sensors-social-android-app/).
