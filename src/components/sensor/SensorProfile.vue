@@ -29,17 +29,6 @@
       </div>
     </template>
 
-    <a v-else class="sensor-profile__empty" :href="appLink" target="_blank" rel="noopener">
-      <span class="sensor-profile__slot" aria-hidden="true">
-        <font-awesome-icon icon="fa-solid fa-camera" />
-      </span>
-      <span class="sensor-profile__empty-text">
-        <b>{{ $t("sensorpopup.profileTitle") }}</b>
-        <span>{{ $t("sensorpopup.profileEmpty") }}</span>
-        <u>{{ $t("sensorpopup.profileEmptyCta") }}</u>
-      </span>
-    </a>
-
     <Teleport to="body">
       <div
         v-if="open"
@@ -59,15 +48,14 @@
 // Sensor social profile: the owner's photos and a few words, set from the sensors.social app
 // (CPS node on Robonomics → profile.json → photos pinned by RoSeMAN's Kubo).
 // Shown under the chart: a row of photos across the card, the owner's words below.
-// No profile: one line inviting the owner to add one. API unreachable: nothing at all.
+// No profile or API unreachable: nothing at all (the released app cannot add a profile yet).
 import { ref, watch } from "vue";
 import { settings } from "@config";
 
 const props = defineProps({ sensorId: { type: String, default: null } });
 
 const api = String(settings?.PROFILE_API || "").replace(/\/*$/, "/");
-const appLink = "/blog/sensors-social-android-app/";
-const state = ref("hidden"); // hidden | empty | filled
+const state = ref("hidden"); // hidden | filled
 const profile = ref({ images: [], description: "" });
 const open = ref(null);
 const expanded = ref(false);
@@ -90,7 +78,7 @@ watch(
       const images = Array.isArray(p?.images) ? p.images.slice(0, 3) : [];
       const description = p?.description || "";
       profile.value = { images, description };
-      state.value = images.length || description ? "filled" : "empty";
+      state.value = images.length || description ? "filled" : "hidden";
     } catch {
       // the map works without profiles
     }
@@ -160,39 +148,6 @@ watch(
 .sensor-profile__text--open {
   -webkit-line-clamp: unset;
   white-space: pre-line;
-}
-.sensor-profile__empty {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 8px 12px 8px 8px;
-  border: 1px dashed var(--color-gray, #b9b9b9);
-  border-radius: 12px;
-  color: inherit;
-  text-decoration: none;
-}
-.sensor-profile__empty:hover {
-  border-style: solid;
-}
-.sensor-profile__slot {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-light-gray, #f0f0f0);
-  opacity: 0.8;
-}
-.sensor-profile__empty-text {
-  display: grid;
-  gap: 1px;
-  font-size: 0.85em;
-  line-height: 1.35;
-}
-.sensor-profile__empty-text u {
-  color: var(--color-blue, #0066cc);
 }
 .sensor-profile-lightbox {
   position: fixed;
