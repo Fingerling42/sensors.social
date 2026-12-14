@@ -15,6 +15,7 @@ import NoiseDataRealEstate from "./views/NoiseDataRealEstate.vue";
 import Login from "./views/Login.vue";
 import Main from "./views/Main.vue";
 import PrivacyPolicy from "./views/PrivacyPolicy.vue";
+import ContentRules from "./views/ContentRules.vue";
 import Support from "./views/Support.vue";
 import NotFound from "./views/NotFound.vue";
 // import SensorEmbed from "./views/SensorEmbed.vue";
@@ -41,6 +42,11 @@ const router = createRouter({
       path: "/:lang(ru)?/privacy-policy/",
       name: "privacy-policy",
       component: PrivacyPolicy,
+    },
+    {
+      path: "/:lang(ru)?/content-rules/",
+      name: "content-rules",
+      component: ContentRules,
     },
     {
       path: "/:lang(ru)?/support/",

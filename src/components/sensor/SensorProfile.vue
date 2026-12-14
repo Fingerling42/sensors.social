@@ -3,8 +3,46 @@
     <template v-if="state === 'filled'">
       <div class="sensor-profile__head">
         <span class="sensor-profile__title">{{ $t("sensorpopup.profileTitle") }}</span>
-        <span class="sensor-profile__by">{{ $t("sensorpopup.profileByOwner") }}</span>
+        <span class="sensor-profile__by">
+          {{ $t("sensorpopup.profileByOwner") }} ·
+          <button type="button" class="sensor-profile__link" @click="reporting = !reporting">
+            {{ $t("sensorpopup.profileReport") }}
+          </button>
+        </span>
       </div>
+      <form
+        v-if="reporting && !reported"
+        class="sensor-profile__report"
+        @submit.prevent="sendReport"
+      >
+        <b>{{ $t("sensorpopup.profileReportTitle") }}</b>
+        <label v-for="r in REPORT_REASONS" :key="r" class="sensor-profile__reason">
+          <input v-model="reason" type="radio" name="profile-report-reason" :value="r" required />
+          {{ $t(`sensorpopup.reason.${r}`) }}
+        </label>
+        <textarea
+          v-model="details"
+          rows="2"
+          maxlength="500"
+          :placeholder="$t('sensorpopup.profileReportComment')"
+        ></textarea>
+        <span class="sensor-profile__actions">
+          <button type="submit" class="button" :disabled="!reason || sending">
+            {{ $t("sensorpopup.profileReportSend") }}
+          </button>
+          <button type="button" class="sensor-profile__link" @click="reporting = false">
+            {{ $t("sensorpopup.profileReportCancel") }}
+          </button>
+          <router-link class="sensor-profile__link" :to="rulesPath" target="_blank">
+            {{ $t("sensorpopup.profileRules") }}
+          </router-link>
+        </span>
+        <p v-if="failed" class="sensor-profile__msg">
+          {{ $t("sensorpopup.profileReportFailed") }}
+          <a :href="`mailto:${REPORT_EMAIL}`">{{ REPORT_EMAIL }}</a>
+        </p>
+      </form>
+      <p v-if="reported" class="sensor-profile__msg">{{ $t("sensorpopup.profileReportThanks") }}</p>
       <div class="sensor-profile__body">
         <div v-if="profile.images.length" class="sensor-profile__photos">
           <button
@@ -70,9 +108,11 @@
 // (CPS node on Robonomics → profile.json → photos pinned by RoSeMAN's Kubo).
 // Shown under the chart: a row of photos across the card, the owner's words below.
 // No profile: an invitation to add one in the app, with the store links. API unreachable: nothing at all.
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { settings } from "@config";
 import { GOOGLE_PLAY_URL, TESTFLIGHT_URL } from "@/config/androidApp";
+import { REPORT_EMAIL, REPORT_REASONS } from "@/config/profileReports";
+import { useI18n } from "vue-i18n";
 
 const props = defineProps({ sensorId: { type: String, default: null } });
 
@@ -81,6 +121,40 @@ const state = ref("hidden"); // hidden | empty | filled
 const profile = ref({ images: [], description: "" });
 const open = ref(null);
 const expanded = ref(false);
+// Report (App Store guideline 1.2 for the app; the same on the map): RoSeMAN stores it and tells
+// the moderators. A taken-down profile comes back as hidden: true and is not shown at all.
+const reporting = ref(false);
+const reported = ref(false);
+const failed = ref(false);
+const sending = ref(false);
+const reason = ref("");
+const details = ref("");
+const { locale } = useI18n();
+const rulesPath = computed(() =>
+  locale.value === "ru" ? "/ru/content-rules/" : "/content-rules/"
+);
+
+async function sendReport() {
+  sending.value = true;
+  failed.value = false;
+  try {
+    const res = await fetch(`${api}v2/profile/${encodeURIComponent(props.sensorId)}/report`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        reason: reason.value,
+        image: open.value || null,
+        details: details.value.trim() || undefined,
+      }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    reported.value = true;
+  } catch {
+    failed.value = true;
+  } finally {
+    sending.value = false;
+  }
+}
 const imageUrl = (cid) => `${api}v2/profile/image/${encodeURIComponent(cid)}`;
 
 let seq = 0;
@@ -91,12 +165,14 @@ watch(
     state.value = "hidden";
     expanded.value = false;
     open.value = null;
+    reporting.value = reported.value = failed.value = false;
+    reason.value = details.value = "";
     if (!id || !settings?.PROFILE_API) return;
     try {
       const res = await fetch(`${api}v2/profile/${encodeURIComponent(id)}`);
       if (!res.ok || my !== seq) return;
       const p = (await res.json())?.result;
-      if (my !== seq) return;
+      if (my !== seq || p?.hidden) return;
       const images = Array.isArray(p?.images) ? p.images.slice(0, 3) : [];
       const description = p?.description || "";
       profile.value = { images, description };
@@ -132,6 +208,40 @@ watch(
 .sensor-profile__by {
   font-size: 0.8em;
   opacity: 0.6;
+}
+.sensor-profile__link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--color-link, #0066cc);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.sensor-profile__report {
+  display: grid;
+  gap: 6px;
+  max-width: 480px;
+  font-size: 0.9em;
+}
+.sensor-profile__reason {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sensor-profile__report textarea {
+  font: inherit;
+  padding: 6px 8px;
+}
+.sensor-profile__actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sensor-profile__msg {
+  margin: 0;
+  font-size: 0.9em;
 }
 .sensor-profile__body {
   display: grid;
