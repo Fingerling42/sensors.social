@@ -122,6 +122,7 @@ export default defineConfig(() => {
   const pageRoutes = [
     "/",
     "/privacy-policy",
+    "/content-rules",
     "/support",
     "/ai",
     "/air-measurements",
