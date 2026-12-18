@@ -31,6 +31,7 @@ path = [
   "src/assets/images/polkadot-new-dot-logo-horizontal.svg",
   "src/assets/images/indiegogo.svg",
   "public/sensors/**",
+  "public/badges/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "Their respective owners"
