@@ -1,6 +1,16 @@
 const iconroute = "/sensors/";
 
+// Sensors whose data reaches us over a Meshtastic LoRa mesh: the whole marker is the Meshtastic logo.
+// Meshtastic LLC's terms for showing it: link to meshtastic.org, the trademark line, no hint of partnership.
+const meshtastic = {
+  kind: "mesh",
+  icon: iconroute + "meshtastic.png",
+  link: "https://meshtastic.org/",
+};
+
 export default {
+  // Urban 1051DB010DC4 over LoRa: sha256("lora-1051DB010DC4")
+  "56035a41c6c881c80e25f74f3df5f8c9bd94bd4bc2498a492b3b4402156e9526": meshtastic,
   "7e071fd9b023ed8f18458a73613a0834f6220bd5cc50357ba3493c6040a9ea8c": {
     icon: iconroute + "ekovoz.png",
     link: "http://ekovoz.ru/",
