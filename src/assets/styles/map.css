@@ -208,3 +208,23 @@
 .mapcontainer.inactive .is-active .msg-icon {
   filter: none !important;
 }
+/* Meshtastic receiving station (utils/map/meshGateways.js) */
+.leaflet-marker-icon.mesh-gw-icon {
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.leaflet-overlay-pane path.mesh-gw-link {
+  stroke: #2c2d3c;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  stroke-opacity: 0.7;
+  fill: none;
+}
+.mesh-gw ul {
+  margin: 6px 0;
+  padding-left: 16px;
+}
+.mesh-gw p {
+  margin: 4px 0;
+}
