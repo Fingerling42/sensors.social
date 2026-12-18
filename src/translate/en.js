@@ -64,6 +64,7 @@ export default {
   "sensorpopup.infosensorgeo": "Sensor geoposition",
   "sensorpopup.geoNotFound": "Location not found",
   "sensorpopup.sensorIdHeader": "Sensor {id}",
+  "sensorpopup.addtoapp": "Add to app",
   "sensorpopup.encrypted_login_notice": "Some measurements are encrypted. Log in as the sensor owner to view them.",
   "sensorpopup.encrypted_decrypt_pending": "Decrypting encrypted measurements…",
   "sensorpopup.encrypted_decrypt_mismatch": "Could not decrypt these measurements with the logged-in owner key.",
