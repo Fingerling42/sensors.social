@@ -33,6 +33,7 @@ export const pinned_sensors = resolve("pinned_sensors.js");
 export const excluded_sensors = resolve("excluded_sensors.js");
 export const themes = resolve("themes.js");
 export const banner = resolve("banner.js");
+export const mesh_gateways = resolve("mesh_gateways.js") ?? [];
 
 // Final merged settings
 export const settings = resolveJsonMerged("config.json");

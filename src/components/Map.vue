@@ -25,6 +25,7 @@ import {
 } from "../utils/map/themeScheme";
 import { init as initSensors } from "../utils/map/sensors";
 import { init as initMessages } from "../utils/map/messages";
+import { initMeshGateways } from "../utils/map/meshGateways";
 import { destroyWindLayer } from "../utils/map/wind";
 import { useMap } from "@/composables/useMap";
 import { useBookmarks } from "@/composables/useBookmarks";
@@ -281,6 +282,8 @@ const initializeMapComponents = async () => {
   initMessages((data) => {
     emit("clickMessage", data);
   });
+
+  initMeshGateways(map.value);
 
   if (mapState.currentProvider.value === "realtime") {
     // await initWindLayer();
