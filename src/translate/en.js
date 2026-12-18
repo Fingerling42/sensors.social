@@ -470,6 +470,7 @@ export default {
   "Sending…": "Sending…",
   "Thanks! Your message was sent.": "Thanks! Your message was sent.",
   "\\n": "\\n",
+  "nav.app": "sensors.social app",
   "nav.menu": "Menu",
   "nav.language": "Language",
   "nav.buy": "Buy",
