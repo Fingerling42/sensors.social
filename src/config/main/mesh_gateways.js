@@ -6,8 +6,8 @@ export default [
   {
     id: "oscar",
     name: "Receiving station, Limassol",
-    lat: null,
-    lng: null,
+    lat: 34.71,
+    lng: 33.07,
     interval_s: 180,
     sensors: ["56035a41c6c881c80e25f74f3df5f8c9bd94bd4bc2498a492b3b4402156e9526"],
   },
