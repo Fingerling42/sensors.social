@@ -95,6 +95,25 @@
         >
       </nav>
 
+      <div class="menu-apps" role="group" :aria-label="$t('nav.app')">
+        <a :href="APP_STORE_URL" target="_blank" rel="noopener">
+          <img
+            src="/badges/app-store-badge-en.svg"
+            width="120"
+            height="40"
+            alt="Download on the App Store"
+          />
+        </a>
+        <a :href="GOOGLE_PLAY_URL" target="_blank" rel="noopener">
+          <img
+            src="/badges/google-play-badge-en.png"
+            width="564"
+            height="168"
+            alt="Get it on Google Play"
+          />
+        </a>
+      </div>
+
       <LicenceLine class="menu-licence" />
     </div>
 
@@ -111,6 +130,7 @@
 import { ref, computed, onMounted } from "vue";
 import { languages } from "@/translate";
 import { settings } from "@config";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/config/androidApp";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
@@ -317,6 +337,25 @@ header > .popover {
 .menu-models a:focus-visible,
 .menu-models a.router-link-active {
   background-color: var(--color-green-bright);
+}
+
+.menu-apps {
+  display: grid;
+  /* column widths follow the badges' aspect ratios (App Store SVG 119.66×40, Google Play PNG 564×168), so both get one height */
+  grid-template-columns: 2.99fr 3.36fr;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.menu-apps a,
+.menu-apps img {
+  display: block;
+}
+
+.menu-apps img {
+  width: 100%;
+  height: auto;
 }
 
 .menu-licence {

@@ -483,6 +483,7 @@ export default {
   "Show data warnings again": "Снова показывать предупреждения о данных",
   "Sending…": "Отправка…",
   "Thanks! Your message was sent.": "Спасибо! Ваше сообщение было отправлено.",
+  "nav.app": "Приложение sensors.social",
   "nav.menu": "Меню",
   "nav.language": "Язык",
   "nav.buy": "Купить",
