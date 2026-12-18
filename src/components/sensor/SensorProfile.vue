@@ -80,7 +80,7 @@
             <font-awesome-icon icon="fa-brands fa-google-play" aria-hidden="true" />
             {{ $t("app.download") }}
           </a>
-          <a :href="TESTFLIGHT_URL" target="_blank" rel="noopener">
+          <a :href="APP_STORE_URL" target="_blank" rel="noopener">
             <font-awesome-icon icon="fa-brands fa-apple" aria-hidden="true" />
             {{ $t("app.downloadIos") }}
           </a>
@@ -110,7 +110,7 @@
 // No profile: an invitation to add one in the app, with the store links. API unreachable: nothing at all.
 import { computed, ref, watch } from "vue";
 import { settings } from "@config";
-import { GOOGLE_PLAY_URL, TESTFLIGHT_URL } from "@/config/androidApp";
+import { GOOGLE_PLAY_URL, APP_STORE_URL } from "@/config/androidApp";
 import { REPORT_EMAIL, REPORT_REASONS } from "@/config/profileReports";
 import { useI18n } from "vue-i18n";
 
