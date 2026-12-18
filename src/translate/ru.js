@@ -69,6 +69,7 @@ export default {
   "sensorpopup.encrypted_decrypt_mismatch": "Не удалось расшифровать ключом залогиненного owner.",
   "sensorpopup.encrypted_decrypt_unavailable": "В этой истории нет шифртекста. Откройте Realtime — там живой proto.",
   "sensorpopup.infosensorowner": "Владелец датчика",
+  "sensorpopup.infosensornetwork": "Сеть передачи",
   "sensorpopup.sharedefault": "Поделиться",
   "sensorpopup.sharelink": "Скопировать ссылку на датчик",
   "sensorpopup.provider": "Провайдер",
