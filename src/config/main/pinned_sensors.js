@@ -4,7 +4,7 @@ const iconroute = "/sensors/";
 // Meshtastic LLC's terms for showing it: link to meshtastic.org, the trademark line, no hint of partnership.
 const meshtastic = {
   kind: "mesh",
-  icon: iconroute + "meshtastic.png",
+  icon: iconroute + "meshtastic-mark.png",
   link: "https://meshtastic.org/",
 };
 

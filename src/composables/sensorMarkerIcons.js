@@ -152,10 +152,10 @@ export function mapMarkerIcon(point, sensorsList = null, isoDate = null, { force
 
   const pin = cacheSid ? sensorPin(cacheSid) : null;
   if (pin?.icon) {
-    // a government station keeps the coloured ring of the air-quality zone, as a sensor does;
-    // a partner's logo fills the marker
-    const ringed = pin.kind === "gov";
-    return { image: pin.icon, fullBleed: !ringed, iconType: ringed ? "gov" : "pinned" };
+    // a government station and a Meshtastic node keep the coloured ring of the air-quality zone,
+    // as a sensor does; a partner's logo fills the marker
+    const ringed = pin.kind === "gov" || pin.kind === "mesh";
+    return { image: pin.icon, fullBleed: !ringed, iconType: ringed ? pin.kind : "pinned" };
   }
 
   if (!rosemanMarkerIconsEnabledForDate(dateKey)) {
