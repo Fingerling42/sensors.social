@@ -90,6 +90,11 @@
       <button @click.prevent="closesensor" aria-label="Close sensor" class="close">
         <font-awesome-icon icon="fa-solid fa-xmark" />
       </button>
+
+      <a v-if="addToAppHref" :href="addToAppHref" class="button add-to-app">
+        <font-awesome-icon icon="fa-solid fa-plus" />
+        {{ t("sensorpopup.addtoapp") }}
+      </a>
     </div>
 
     <div class="scrollable-y" :class="{ 'scrollable-y--kiosk': isDemo && activeTab === 'chart' }">
@@ -192,6 +197,7 @@ import { getStoriesForSensor, isStoryHidden, storiesLocalKeys } from "@/composab
 import { useSensorBookmark } from "@/composables/useBookmarks";
 import { settings } from "@config";
 import { dayISO, getPeriodBounds } from "@/utils/date";
+import { openedFromApp, addToAppLink } from "@/utils/openedFromApp";
 
 import Data from "./tabs/Data.vue";
 import ShareLink from "./tabs/ShareLink.vue";
@@ -210,6 +216,7 @@ const localeComputed = computed(() => localStorage.getItem("locale") || locale.v
 const sensorsUI = useSensors();
 
 const point = computed(() => props.point?.value ?? props.point ?? null);
+const addToAppHref = computed(() => (openedFromApp ? addToAppLink(point.value?.sensor_id) : ""));
 
 const log = computed(() => (Array.isArray(point.value?.logs) ? point.value.logs : null));
 
@@ -536,6 +543,14 @@ watch(
 
 .sensor-header h3 {
   margin-bottom: 0;
+}
+
+.sensor-header .add-to-app {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--gap) * 0.5);
+  margin-top: var(--gap);
+  text-decoration: none;
 }
 
 .sensor-header .close {

@@ -64,6 +64,7 @@ export default {
   "sensorpopup.infosensorgeo": "Геопозиция датчика",
   "sensorpopup.geoNotFound": "Геопозиция не найдена",
   "sensorpopup.sensorIdHeader": "Сенсор {id}",
+  "sensorpopup.addtoapp": "Добавить в приложение",
   "sensorpopup.encrypted_login_notice": "Часть измерений зашифрована. Войдите в аккаунт владельца сенсора, чтобы увидеть данные.",
   "sensorpopup.encrypted_decrypt_pending": "Расшифровка зашифрованных измерений…",
   "sensorpopup.encrypted_decrypt_mismatch": "Не удалось расшифровать ключом залогиненного owner.",
