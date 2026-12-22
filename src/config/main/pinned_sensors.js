@@ -69,4 +69,9 @@ export default {
     icon: iconroute + "smash-academy.jpg",
     link: "https://www.instagram.com/smashpadeltennis",
   },
+  // Réunion: rundata.re shows this sensor on https://rundata.re/air with our ODbL credit and asked
+  // for a link back (Sergei via Grace, 22.12.2026). Text link only: no licence is given for their logo.
+  "4Ghf4cUSe1Z4wp5FJyBHiL5SshFYwfgAcqDeRDRtyL6h2Mfo": {
+    project: { name: "rundata.re", link: "https://rundata.re/air" },
+  },
 };
