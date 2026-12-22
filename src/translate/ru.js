@@ -917,7 +917,7 @@ export default {
   "landing.spec.insight.integrations": "Home Assistant, MQTT, свой API, InfluxDB",
   "landing.spec.insight.power": "USB-C, 5 В",
   "landing.spec.insight.size": "95 × 11 × 81 мм, 75 г",
-  "landing.spec.insight.range": "0…+40 °C, 10–90 % отн. влажности, в помещении",
+  "landing.spec.insight.range": "0…+35 °C, 10–90 % отн. влажности, в помещении",
   "landing.spec.urban.sensors": "Nova SDS011, лазерный датчик частиц (PM2.5, PM10); микрофон TDK ICS-43434 (шум); Bosch BME280 (температура, влажность, давление)",
   "landing.spec.urban.display": "Светодиод состояния; показания выводятся на экран Altruist Insight в паре",
   "landing.spec.urban.connectivity": "Wi-Fi 2,4 ГГц, ESP32-C6",
