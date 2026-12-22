@@ -69,6 +69,7 @@ export default {
   "sensorpopup.encrypted_decrypt_pending": "Decrypting encrypted measurements…",
   "sensorpopup.encrypted_decrypt_mismatch": "Could not decrypt these measurements with the logged-in owner key.",
   "sensorpopup.encrypted_decrypt_unavailable": "Encrypted values are not in this history yet. Try Realtime for live proto data.",
+  "sensorpopup.descriptionTitle": "About this sensor",
   "sensorpopup.infosensorproject": "Local community project",
   "sensorpopup.infosensorowner": "Sensor owner",
   "sensorpopup.infosensornetwork": "Data network",

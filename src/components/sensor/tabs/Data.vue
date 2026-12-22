@@ -185,6 +185,9 @@
         <div v-else-if="!chartHasData" class="chart-skeleton"></div>
       </section>
 
+      <!-- what sensors.social knows about the sensor besides its data; hidden when nothing -->
+      <SensorDescription v-if="!isDemo" :sensor-id="point?.sensor_id" />
+
       <!-- a government station has no owner to add photos: no profile invitation -->
       <SensorProfile v-if="!isDemo && sensorType !== 'gov'" :sensor-id="point?.sensor_id" />
 
@@ -297,6 +300,7 @@ import { LOG_GEO_ADDRESSES_KEY } from "@/composables/useLogGeoAddresses";
 import SensorPicker from "../widgets/SensorPicker.vue";
 import Timeline from "../widgets/Timeline.vue";
 import SensorProfile from "../SensorProfile.vue";
+import SensorDescription from "../SensorDescription.vue";
 // import NativeShare from "../widgets/NativeShare.vue";
 
 const props = defineProps({
