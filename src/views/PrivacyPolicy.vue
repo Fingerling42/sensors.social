@@ -15,6 +15,9 @@
       </div>
 
       <div class="privacy-policy__wrapper">
+        <h2 class="privacy-policy__subtitle">{{ $t("privacypolicy.controllersubtitle") }}</h2>
+        <p class="privacy-policy__descr">{{ $t("privacypolicy.controllertext") }}</p>
+
         <h2 class="privacy-policy__subtitle">{{ $t("privacypolicy.subtitle1") }}</h2>
         <p class="privacy-policy__descr">{{ $t("privacypolicy.text1") }}</p>
         <ul>
