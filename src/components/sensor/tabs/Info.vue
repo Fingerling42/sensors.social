@@ -51,6 +51,13 @@
       </div>
     </div>
 
+    <div class="infoline flexline" v-if="project">
+      <div class="infoline-title">{{ t("sensorpopup.infosensorproject") }}:</div>
+      <div class="infoline-info">
+        <a :href="project.link" rel="noopener" target="_blank">{{ project.name }}</a>
+      </div>
+    </div>
+
     <div class="infoline flexline" v-if="metaUserLink">
       <div class="infoline-title">{{ t("sensorpopup.infosensorowner") }}:</div>
       <div class="infoline-info">
@@ -106,6 +113,9 @@ const pin = computed(() => (props.sensorId ? sensorPin(props.sensorId) : null));
 const meshLink = computed(() => (pin.value?.kind === "mesh" ? pin.value.link : ""));
 
 const metaUserLink = computed(() => (pin.value?.kind === "mesh" ? "" : pin.value?.link || ""));
+
+// A local community project that shows this sensor's data on its own site (credited by name, no logo)
+const project = computed(() => (pin.value?.project?.link ? pin.value.project : null));
 
 // A pinned sensor may name who runs it (a government agency); the bare link otherwise
 const metaUserLabel = computed(() => pin.value?.owner || metaUserLink.value);
