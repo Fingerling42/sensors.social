@@ -18,7 +18,7 @@ export const createNode = async (config) => {
 
     transports: [
       webSockets({
-        filter: filters.all,
+        filter: filters.wss,
       }),
       webRTC(),
       circuitRelayTransport({
@@ -40,16 +40,6 @@ export const createNode = async (config) => {
         list: config.bootstrappers,
       }),
     ],
-
-    connectionGater: {
-      denyDialMultiaddr: () => {
-        // by default we refuse to dial local addresses from the browser since they
-        // are usually sent by remote peers broadcasting undialable multiaddrs but
-        // here we are explicitly connecting to a local node so do not deny dialing
-        // any discovered address
-        return false;
-      },
-    },
   });
 
   return node;
