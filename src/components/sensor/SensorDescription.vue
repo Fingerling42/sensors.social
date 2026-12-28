@@ -1,7 +1,13 @@
 <template>
-  <section v-if="project" class="sensor-description">
+  <section v-if="project || mesh" class="sensor-description">
     <span class="sensor-description__title">{{ $t("sensorpopup.descriptionTitle") }}</span>
-    <p class="sensor-description__line">
+    <p v-if="mesh" class="sensor-description__line">
+      <a :href="mesh.link" rel="noopener" target="_blank">{{ mesh.poweredBy }}</a>
+      <small class="sensor-description__tm"
+        >Meshtastic® is a registered trademark of Meshtastic LLC.</small
+      >
+    </p>
+    <p v-if="project" class="sensor-description__line">
       {{ $t("sensorpopup.infosensorproject") }}:
       <a :href="project.link" rel="noopener" target="_blank">{{ project.name }}</a
       ><template v-if="note"> — {{ note }}</template>
@@ -12,7 +18,8 @@
 <script setup>
 /**
  * What sensors.social knows about a sensor beyond its data, kept in our config (pinned_sensors):
- * for now a local community project that republishes it. Hidden unless the config has something.
+ * a local community project that republishes it, and "Meshtastic Powered" for a sensor that reaches
+ * us over a Meshtastic mesh (text only, no logo: Sergei, 28.12). Hidden unless the config has something.
  * Owner-written descriptions come from the sensor profile (SensorProfile) instead.
  */
 import { computed } from "vue";
@@ -25,6 +32,10 @@ const { locale } = useI18n();
 const project = computed(() => {
   const p = props.sensorId ? sensorPin(props.sensorId)?.project : null;
   return p?.link && p?.name ? p : null;
+});
+const mesh = computed(() => {
+  const p = props.sensorId ? sensorPin(props.sensorId) : null;
+  return p?.kind === "mesh" && p.poweredBy ? p : null;
 });
 const note = computed(() => {
   const n = project.value?.note;
@@ -55,6 +66,11 @@ const note = computed(() => {
   margin: 0;
   font-size: 1.15em;
   line-height: 1.45;
+}
+.sensor-description__tm {
+  display: block;
+  font-size: 0.7em;
+  opacity: 0.75;
 }
 .sensor-description__line a {
   font-weight: 700;
