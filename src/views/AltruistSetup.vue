@@ -334,7 +334,7 @@ const needs = [
   { key: "device", icon: "M7 2h10v20H7zM11 18h2" },
 ];
 
-const MOUNTING = ["optional", "height", "tape", "visor"];
+const MOUNTING = ["optional", "tape"];
 
 const route = useRoute();
 const router = useRouter();
