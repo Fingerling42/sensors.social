@@ -70,9 +70,16 @@
             <h2>{{ $t("setup.step2.title") }}</h2>
             <ol>
               <li>{{ $t("setup.step2.scan") }}</li>
-              <li>{{ $t("setup.step2.password") }}</li>
+              <li>
+                <i18n-t keypath="setup.step2.password" tag="span">
+                  <template #support>
+                    <router-link :to="withLocale('/support/', localeFromPath(route.path))">{{
+                      $t("setup.step2.support")
+                    }}</router-link>
+                  </template>
+                </i18n-t>
+              </li>
             </ol>
-            <code class="st-password">123456789</code>
           </div>
           <img class="st-step-small" :src="images.join" :alt="$t('setup.step2.alt')" />
         </article>
@@ -144,6 +151,9 @@
           </summary>
           <img :src="images.full" :alt="$t('setup.diagram.alt')" />
           <a class="st-button" :href="images.pdf" target="_blank">{{ $t("setup.pdf") }}</a>
+          <a class="st-pdf-de" :href="images.pdfDe" target="_blank" hreflang="de">{{
+            $t("setup.pdfDe")
+          }}</a>
         </details>
       </section>
 
@@ -270,6 +280,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import MetaInfo from "../components/MetaInfo.vue";
+import { localeFromPath, withLocale } from "@/utils/localePath";
 import PageTextLayout from "../components/layouts/PageText.vue";
 
 import urbanProduct from "@/assets/images/altruist-device/altruist-urban.webp";
@@ -304,6 +315,7 @@ const IMAGES = {
   urban: {
     full: urbanFull,
     pdf: "/altruist-urban-setup.pdf",
+    pdfDe: "/altruist-urban-setup-de.pdf",
     power: urbanPower,
     join: urbanJoin,
     wifi: urbanWifi,
@@ -315,6 +327,7 @@ const IMAGES = {
   insight: {
     full: insightFull,
     pdf: "/altruist-insight-setup.pdf",
+    pdfDe: "/altruist-insight-setup-de.pdf",
     power: insightPower,
     join: insightJoin,
     wifi: insightWifi,
@@ -574,12 +587,9 @@ onMounted(() => {
   font-weight: 800;
 }
 
-.st-password {
-  padding: 0.5rem 1rem;
-  border-radius: 10px;
-  background: var(--color-dark);
-  color: var(--color-green-bright);
-  font-size: 1.4rem;
+.st-pdf-de {
+  display: inline-block;
+  margin: 0.75rem 0 0 1rem;
   font-weight: 700;
 }
 
@@ -708,7 +718,10 @@ onMounted(() => {
 }
 
 .st-diagram[open] img {
-  margin-bottom: 0.9rem;
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto 0.9rem;
 }
 
 .st-diagram[open] .st-chevron {

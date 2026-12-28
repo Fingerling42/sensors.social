@@ -9,7 +9,7 @@ any other LLM) — not an article for a human to read.
 **How it reached you:** a human scanned a QR code printed on an Altruist device
 or its packaging and sent you this file, or a link to it — or a developer gave it
 to you to get at the network's data or run their own RoSeMAN (Section 19).
-**Version:** 1.21 · **updated:** 2026-12-28 · **canonical page:**
+**Version:** 1.22 · **updated:** 2026-12-28 · **canonical page:**
 https://sensors.social/altruist-setup/
 **User's language:** unknown — detect it from their message and reply in it.
 
@@ -321,7 +321,9 @@ point becomes active shortly after powering on.
 
 ### Step 2 — Connect to the Altruist
 On a phone or computer, find the Wi-Fi network **`Altruist-xxxxxxxxx`** and
-connect to it. Password: **`123456789`**.
+connect to it. The password is in the printed manual from the box; if the
+manual is lost, the user writes to support: https://sensors.social/support/.
+Do not guess or repeat a password from elsewhere.
 
 ### Step 3 — Connect it to home Wi-Fi
 1. On a phone the setup page usually opens by itself once it joins the
@@ -689,7 +691,7 @@ night.
 | Symptom | What to suggest |
 |---|---|
 | No `Altruist-...` Wi-Fi network appears | Check power (5V/1A) and cable; wait ~1 min after plugging in; power-cycle the device. **If the device already has saved Wi-Fi credentials it will not open the setup portal at all** — even when it cannot join that network it just keeps retrying in the background (observed in the boot log: "Saved credentials but STA did not connect; skipping config AP"). To get the portal back, do the Wi-Fi reset in Section 11. |
-| Asks for a password to join the device's network | It is `123456789`. |
+| Asks for a password to join the device's network | It is in the printed manual from the box. Manual lost: write to support, https://sensors.social/support/. |
 | Setup page did not open | Open `http://192.168.4.1` manually in a browser while connected to the Altruist network. |
 | Device won't join home Wi-Fi | Almost always the 5 GHz issue — ensure a 2.4 GHz network; re-check password; move device closer to router. |
 | Lost the device's IP address | If they saved it from the **CONNECTED** screen (Save device info / Copy as text), it is there. Otherwise check the router's client list, or restart the device and watch its status screen at `192.168.4.1`. `http://altruist.local` works only on networks with mDNS **and** only if no other Altruist has claimed that name — each device has its own **Local Hostname** (Local → WiFi Credentials; also on the first setup page), e.g. `altruist-urban-0b50`, and with several devices on one network the names differ. Ask the user what the hostname field says, or find the IP in the router. |
@@ -1568,7 +1570,7 @@ authoritative — if anything here disagrees with it, follow the prose.
   "mcu": "ESP32-C6 (RISC-V)",
   "power": "USB-C 5V/1A min",
   "wifi": "2.4GHz only (802.11 b/g/n)",
-  "ap": {"ssid_pattern": "Altruist-*", "password": "123456789", "setup_url": "http://192.168.4.1"},
+  "ap": {"ssid_pattern": "Altruist-*", "password": "in the printed manual from the box; lost: https://sensors.social/support/", "setup_url": "http://192.168.4.1"},
   "map_connection": "Map -> GPS & Sensors -> GPS: Latitude, Longitude -> Save configuration and restart (previous firmware: Configuration -> GPS & Sensors)",
   "coordinates_privacy": "public on map; ~100m offset OK",
   "publish_cadence": {"realtime_s": 30, "datalog_min": 10},
@@ -1724,7 +1726,7 @@ authoritative — if anything here disagrees with it, follow the prose.
     }
   },
   "urban_enclosure": {"material": "PLA, 3D-printed; 0.2 mm layer; most parts need no supports", "emotions": ["Smile", "Enjoy", "Deadly"], "other_3mf_variants": ["Minimal (no antenna)", "No Face"], "makerworld": {"smile": "https://makerworld.com/en/models/1218175-altruist-smile-environmental-monitoring-sensor", "enjoy": "https://makerworld.com/en/models/1218283-altruist-enjoy-environmental-monitoring-sensor", "deadly": "https://makerworld.com/en/models/1218232-altruist-deadly-environmental-monitoring-sensor", "profile": "https://makerworld.com/en/@Robonomics_3D/"}, "sources": "github.com/PinoutLimited/hardware, 3D Models/Altruist Urban/Enclosure_v1: 3MF (Bambu Lab), STL, CAD (FreeCAD)", "weather_hood": "ASA, https://makerworld.com/en/models/3418273-weather-protection-hood-for-altruist-urban", "ready_case": "https://cyberpunks.shop/altruist-urban-enclosure — full enclosure kit without electronics; never quote price or stock"},
-  "guide_version": "1.21",
+  "guide_version": "1.22",
   "guide_updated": "2026-12-26"
 }
 ```
