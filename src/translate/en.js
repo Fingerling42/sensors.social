@@ -1008,6 +1008,8 @@ export default {
   "chart.humidityLead": "Humidity reached {rh}% in this period.",
   "chart.humidityOnText": "In air that humid the sensor also counts the water the particles soak up, so PM2.5 and PM10 are shown corrected for humidity (κ-Köhler). This is an estimate by sensors.social, not the sensor's reading.",
   "chart.humidityOffText": "These are the sensor's raw readings. In air that humid it also counts the water the particles soak up.",
+  "chart.humidityMore": "Details",
+  "chart.humidityLess": "Hide",
   "chart.humidityShowRaw": "Show raw readings",
   "chart.humidityShowCorrected": "Show corrected for humidity",
   "feeds.title": "Government air quality stations",

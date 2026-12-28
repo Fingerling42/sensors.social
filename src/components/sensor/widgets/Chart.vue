@@ -52,7 +52,12 @@
         </div>
       </div>
 
-      <div v-if="humidityNote" class="chart-humidity-note" role="status">
+      <div
+        v-if="humidityNote"
+        class="chart-humidity-note"
+        :class="{ 'chart-humidity-note--collapsed': !humidityNoteOpen }"
+        role="status"
+      >
         <svg class="chart-humidity-note__icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="11" x2="12" y2="17"></line>
@@ -61,9 +66,20 @@
         <div>
           <p>
             <b>{{ $t("chart.humidityLead", { rh: humidityNote.maxRh }) }}</b>
-            {{ $t(humidityCorrectionOn ? "chart.humidityOnText" : "chart.humidityOffText") }}
+            <template v-if="humidityNoteOpen">
+              {{ $t(humidityCorrectionOn ? "chart.humidityOnText" : "chart.humidityOffText") }}
+            </template>
+            <button
+              type="button"
+              class="chart-humidity-note__link"
+              :aria-expanded="humidityNoteOpen"
+              @click="humidityNoteOpen = !humidityNoteOpen"
+            >
+              {{ $t(humidityNoteOpen ? "chart.humidityLess" : "chart.humidityMore") }}
+            </button>
           </p>
           <button
+            v-if="humidityNoteOpen"
             type="button"
             class="chart-humidity-note__link"
             @click="setHumidityCorrection(!humidityCorrectionOn)"
@@ -167,6 +183,20 @@ const chartSeries = ref([]);
 const yScalesByUnit = ref(new Map());
 // Set when the dust chart covers a humid period: { maxRh }. Shows the raw / corrected switch.
 const humidityNote = ref(null);
+// The note is read once: open the first time a visitor sees it, folded to its first line after
+// that (Sergei, 28.12). The Corrected / Raw switch above the chart stays the way to change view.
+const HUMIDITY_NOTE_SEEN = "humidityNoteSeen";
+const humidityNoteOpen = ref(false);
+watch(humidityNote, (note) => {
+  if (!note) return;
+  try {
+    if (localStorage.getItem(HUMIDITY_NOTE_SEEN)) return;
+    localStorage.setItem(HUMIDITY_NOTE_SEEN, "1");
+  } catch {
+    return;
+  }
+  humidityNoteOpen.value = true;
+});
 // Default of the switch: true = corrected for humidity, false = raw readings. Sergei, 13.11.2026:
 // in humid periods the chart opens corrected; raw readings are one tap away and stay in storage.
 const HUMIDITY_CORRECTION_DEFAULT = true;
@@ -1666,6 +1696,20 @@ onMounted(async () => {
 
 .chart-humidity-note b {
   font-weight: 700;
+}
+
+.chart-humidity-note--collapsed {
+  padding: 8px 12px;
+  background: transparent;
+}
+
+.chart-humidity-note--collapsed p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.chart-humidity-note p .chart-humidity-note__link {
+  margin-left: 6px;
 }
 
 .chart-humidity-note__icon {
