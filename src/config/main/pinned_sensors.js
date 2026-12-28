@@ -1,10 +1,11 @@
 const iconroute = "/sensors/";
 
-// Sensors whose data reaches us over a Meshtastic LoRa mesh: the whole marker is the Meshtastic logo.
+// Sensors whose data reaches us over a Meshtastic LoRa mesh: our own neutral mesh glyph, no Meshtastic logo (Sergei, 28.12).
 // Meshtastic LLC's terms for showing it: link to meshtastic.org, the trademark line, no hint of partnership.
 const meshtastic = {
   kind: "mesh",
-  icon: iconroute + "meshtastic-mark.png",
+  icon: iconroute + "mesh-node.png",
+  poweredBy: "Meshtastic Powered",
   link: "https://meshtastic.org/",
 };
 

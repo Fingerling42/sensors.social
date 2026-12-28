@@ -8,7 +8,7 @@ import L from "leaflet";
 import { mesh_gateways, settings } from "@config";
 import { sensorName } from "@/utils/addressNames";
 
-const ICON = "/sensors/meshtastic-gateway.png";
+const ICON = "/sensors/mesh-gateway.png";
 const DAY = 86400;
 
 let layer = null;
